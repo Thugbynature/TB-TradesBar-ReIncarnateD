@@ -1,0 +1,20 @@
+## Interface: 120107, 16001
+## Title: |cffffd700[T.H.U.G.]|r |cff00ccff[TB] TradesBar|r |cffff9900Re:IncarnateD|r
+## Version: 2026.12.11
+## Notes: Lightweight, customizable action bar for all your professions, secondary skills, utility items, mounts, toys, and macros.
+## Notes-ruRU: Лёгкая настраиваемая панель для всех профессий, вторичных навыков, полезных предметов, маунтов, игрушек и макросов.
+## Author: The Notorious T.H.U.G. [R:ID] (Original: CRiSPyToWN, Varzof, egingell)
+## Category: [T.H.U.G.]
+# ## Group: Interface
+## X-Curse-Project-ID: 1807582
+## IconTexture: Interface\AddOns\TradesBar\Media\icon
+## AddonCompartmentFunc: TradesBar_OnAddonCompartmentClick
+## AddonCompartmentFuncOnEnter: TradesBar_OnAddonCompartmentEnter
+## AddonCompartmentFuncOnLeave: TradesBar_OnAddonCompartmentLeave
+## SavedVariables: TradesBarCustomSpells
+## SavedVariablesPerCharacter: TradesBarData
+
+Localizations.lua
+TradesBar.lua
+TradesBar.xml
+TradesBarConfig.xml

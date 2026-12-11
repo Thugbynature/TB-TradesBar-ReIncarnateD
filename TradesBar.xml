@@ -1,0 +1,77 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.blizzard.com/wow/ui/
+..\FrameXML\UI.xsd">
+
+	<Button name="TradesBarButtonTemplate" clampedtoscreen="true" inherits="SecureActionButtonTemplate" virtual="true" hidden="true">
+		<Size x="28" y="28"/>
+		<Layers>
+			<Layer level="ARTWORK">
+				<Texture name="$parentIcon" setAllPoints="true"/>
+			</Layer>
+			<Layer level="OVERLAY">
+				<FontString name="$parentCount" inherits="NumberFontNormal" justifyH="RIGHT">
+					<Anchors>
+						<Anchor point="BOTTOMRIGHT" x="-2" y="2"/>
+					</Anchors>
+				</FontString>
+			</Layer>
+		</Layers>
+		<Frames>
+			<Cooldown name="$parentCooldown" inherits="CooldownFrameTemplate"/>
+		</Frames>
+
+		<Scripts>
+			<OnEnter function="TradesBarButtonTemplate_OnEnter" />
+			<OnLeave function="TradesBarButtonTemplate_OnLeave" />
+			<PostClick function="TradesBarButtonTemplate_PostClick" />
+			<OnMouseUp>
+				if not InCombatLockdown() and self:GetParent() then
+					self:GetParent():StopMovingOrSizing()
+				end
+			</OnMouseUp>
+			<OnHide>
+				if not InCombatLockdown() and self:GetParent() then
+					self:GetParent():StopMovingOrSizing()
+				end
+			</OnHide>
+		</Scripts>
+		<NormalTexture name="$parentNormalTexture" file="Interface\Buttons\UI-Quickslot2">
+			<Size x="48" y="48"/>
+			<Anchors>
+				<Anchor point="CENTER" x="0" y="-1"/>
+			</Anchors>
+		</NormalTexture>
+		<PushedTexture file="Interface\Buttons\UI-Quickslot-Depress"/>
+		<HighlightTexture alphaMode="ADD" file="Interface\Buttons\ButtonHilight-Square"/>
+	</Button>
+
+	<Frame name="TradesBar" inherits="BackdropTemplate" toplevel="true" parent="UIParent" movable="true" clampedtoscreen="true">
+		<Size x="28" y="28"/>
+		<Anchors>
+			<Anchor point="CENTER"/>
+		</Anchors>
+		<Scripts>
+			<OnLoad>
+				self:SetBackdrop({
+					bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
+					tile = true, tileSize = 16,
+					insets = { left = 0, right = 0, top = 0, bottom = 0 }
+				})
+				TradesBar_OnLoad(self)
+			</OnLoad>
+			<OnEvent function="TradesBar_OnEvent" />
+			<OnEnter function="TradesBar_OnEnter" />
+			<OnLeave function="TradesBarButtonTemplate_OnLeave" />
+			<OnMouseDown function="TradesBar_OnMouseDown" />
+			<OnMouseUp>
+				if not InCombatLockdown() then
+					self:StopMovingOrSizing()
+				end
+			</OnMouseUp>
+			<OnHide>
+				if not InCombatLockdown() then
+					self:StopMovingOrSizing()
+				end
+			</OnHide>
+		</Scripts>
+	</Frame>
+</Ui>

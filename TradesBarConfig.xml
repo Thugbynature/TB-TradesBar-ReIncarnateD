@@ -1,0 +1,414 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.blizzard.com/wow/ui/
+..\FrameXML\UI.xsd">
+
+	<Frame name="TradesBarAdminListTemplate" inherits="BackdropTemplate" virtual="true">
+		<Scripts>
+			<OnLoad>
+				self:SetBackdrop({
+					bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
+					edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
+					tile = true, tileSize = 32, edgeSize = 32,
+					insets = { left = 11, right = 12, top = 12, bottom = 11 }
+				})
+			</OnLoad>
+		</Scripts>
+		<Frames>
+			<ScrollFrame name="$parentScrollFrame" inherits="FauxScrollFrameTemplate" parentKey="scrollFrame">
+				<Anchors>
+					<Anchor point="TOPLEFT" x="0" y="-22" />
+					<Anchor point="BOTTOMRIGHT" x="0" y="4" />
+				</Anchors>
+			</ScrollFrame>
+		</Frames>
+	</Frame>
+
+	<Button name="TradesBarListFrameButtonTemplate" virtual="true">
+		<Size x="215" y="16" />
+		<Frames>
+			<Frame name="$parentText" parentKey="text" setAllPoints="true">
+				<Layers>
+					<Layer level="BORDER">
+						<FontString name="$parentName" parentKey="label" inherits="GameFontNormal">
+							<Anchors>
+								<Anchor point="TOPLEFT" x="10" y="-3"/>
+							</Anchors>
+						</FontString>
+					</Layer>
+				</Layers>
+			</Frame>
+		</Frames>
+		<Scripts>
+			<OnLoad>
+				self:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+			</OnLoad>
+			<OnClick function="TradesBarConfigCheckBox_ToggleSkill" />
+			<OnEnter>
+				GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+				GameTooltip:SetText(TRADES_TEXT_TOGGLE .. (self.text.label:GetText() or ""))
+				if self:GetID() == 5 then
+					GameTooltip:AddLine(TRADES_TEXT_DELETE_HINT, 1, 0.4, 0.4)
+				end
+				GameTooltip:Show()
+			</OnEnter>
+			<OnLeave>
+				GameTooltip:Hide()
+			</OnLeave>
+		</Scripts>
+		<HighlightTexture file="Interface\QuestFrame\UI-QuestTitleHighlight" alphaMode="ADD"/>
+	</Button>
+		<Frame name="TradesBarConfig" inherits="BackdropTemplate" movable="true" hidden="true" enableMouse="true" enableKeyboard="true" clampedtoscreen="true">
+		<Size x="533" y="610" />
+		<Anchors>
+			<Anchor point="CENTER" relativeTo="UIParent" x="0" y="0" />
+		</Anchors>
+		<Layers>
+			<Layer level="ARTWORK">
+				<Texture name="$parentTitleBorder" file="Interface\DialogFrame\UI-DialogBox-Header">
+					<Size x="280" y="32" />
+					<Anchors>
+						<Anchor point="TOP" x="0" y="5" />
+					</Anchors>
+					<TexCoords left="0.2" right="0.8" top="0" bottom="0.6" />
+				</Texture>
+				<FontString name="$parentTitleString" inherits="GameFontNormal" text="TradesBar_Config">
+					<Size x="260" y="0" />
+					<Anchors>
+						<Anchor point="TOP" x="0" y="-4" />
+					</Anchors>
+				</FontString>
+			</Layer>
+		</Layers>
+		<Frames>
+			<Button name="$parentButtonClose" inherits="UIPanelCloseButton">
+				<Anchors>
+					<Anchor point="TOPRIGHT" x="-5" y="-5" />
+				</Anchors>
+				<Scripts>
+					<OnClick>
+						TradesBarConfig:Hide();
+					</OnClick>
+				</Scripts>
+			</Button>
+			<Frame name="$parentPanel4" inherits="TradesBarAdminListTemplate" parentKey="panel4">
+				<Size x="220" y="315" />
+				<Anchors>
+					<Anchor point="TOPLEFT" x="21" y="-195" />
+				</Anchors>
+				<Layers>
+					<Layer level="ARTWORK">
+						<FontString name="$parentHeader" inherits="GameFontNormalSmall" text="TradesBar_Built_In">
+							<Anchors>
+								<Anchor point="TOPLEFT" x="14" y="-8" />
+							</Anchors>
+							<Color r="1" g="0.82" b="0" />
+						</FontString>
+					</Layer>
+				</Layers>
+			</Frame>
+			<Frame name="$parentPanel5" inherits="TradesBarAdminListTemplate" parentKey="panel5">
+				<Size x="225" y="315" />
+				<Anchors>
+					<Anchor point="TOPLEFT" x="263" y="-195" />
+				</Anchors>
+				<Layers>
+					<Layer level="ARTWORK">
+						<FontString name="$parentHeader" inherits="GameFontNormalSmall" text="TradesBar_Custom">
+							<Anchors>
+								<Anchor point="TOPLEFT" x="14" y="-8" />
+							</Anchors>
+							<Color r="1" g="0.82" b="0" />
+						</FontString>
+					</Layer>
+				</Layers>
+			</Frame>
+			<Frame name="$parentPanel2" inherits="BackdropTemplate">
+				<Size x="493" y="42" />
+				<Anchors>
+					<Anchor point="TOPLEFT" x="20" y="-148" />
+				</Anchors>
+				<Scripts>
+					<OnLoad>
+						self:SetBackdrop({
+							bgFile = "Interface\\Tooltips\\UI-Tooltip-Background",
+							edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
+							tile = true, tileSize = 16, edgeSize = 16,
+							insets = { left = 5, right = 5, top = 5, bottom = 5 }
+						})
+					</OnLoad>
+				</Scripts>
+				<Frames>
+					<Button name="$parentLoadDefaults" inherits="UIPanelButtonTemplate" text="TradesBar_Defaults">
+						<Size x="180" y="24" />
+						<Anchors>
+							<Anchor point="RIGHT" relativePoint="CENTER" x="-8" y="0" />
+						</Anchors>
+						<Scripts>
+							<OnClick>
+								StaticPopup_Show('TradesBar_LoadDefault');
+							</OnClick>
+							<OnEnter>
+								GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+								GameTooltip:SetText(TRADES_TEXT_LOAD_DEFAULT);
+								GameTooltip:Show();
+							</OnEnter>
+							<OnLeave>
+								GameTooltip:Hide();
+							</OnLeave>
+						</Scripts>
+					</Button>
+					<Button name="$parentKeybindings" inherits="UIPanelButtonTemplate" text="TradesBar_Keybindings">
+						<Size x="180" y="24" />
+						<Anchors>
+							<Anchor point="LEFT" relativePoint="CENTER" x="8" y="0" />
+						</Anchors>
+						<Scripts>
+							<OnClick>
+								TradesBar_OpenKeybindings();
+							</OnClick>
+							<OnEnter>
+								GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+								GameTooltip:SetText(TRADES_KEYBINDINGS_TOOLTIP);
+								GameTooltip:Show();
+							</OnEnter>
+							<OnLeave>
+								GameTooltip:Hide();
+							</OnLeave>
+						</Scripts>
+					</Button>
+				</Frames>
+			</Frame>
+
+			<Frame name="$parentPanel1" inherits="BackdropTemplate">
+				<Size x="493" y="112" />
+				<Anchors>
+					<Anchor point="TOPLEFT" x="19" y="-33" />
+				</Anchors>
+				<Scripts>
+					<OnLoad>
+						self:SetBackdrop({
+							bgFile = "Interface\\Tooltips\\UI-Tooltip-Background",
+							edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
+							tile = true, tileSize = 16, edgeSize = 16,
+							insets = { left = 5, right = 5, top = 5, bottom = 5 }
+						})
+					</OnLoad>
+				</Scripts>
+				<Frames>
+					<Button name="$parentAddSpellButton" inherits="ActionButtonTemplate">
+						<Anchors>
+							<Anchor point="TOPRIGHT" x="-20" y="-20" />
+						</Anchors>
+						<Layers>
+							<Layer level="ARTWORK">
+								<FontString name="$parentText1" inherits="GameFontNormalSmall" justifyH="RIGHT" text="TRADES_ADD_SPELL_BUTTON1">
+									<Anchors>
+										<Anchor point="TOPRIGHT" relativePoint="TOPLEFT" x="-8" y="-4" />
+									</Anchors>
+								</FontString>
+								<FontString name="$parentText2" inherits="GameFontNormalSmall" justifyH="RIGHT" text="TRADES_ADD_SPELL_BUTTON2">
+									<Anchors>
+										<Anchor point="TOPRIGHT" relativePoint="TOPLEFT" x="-8" y="-18" />
+									</Anchors>
+								</FontString>
+							</Layer>
+						</Layers>
+						<Scripts>
+							<OnLoad>
+								self:RegisterForClicks("AnyUp")
+							</OnLoad>
+							<OnClick>
+								TradesBar_AddSpellOrItem()
+							</OnClick>
+							<OnEnter>
+								GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+								GameTooltip:SetText(TRADES_TEXT_ADD_SPELL_TOOLTIP);
+								GameTooltip:AddLine(TRADES_BAR_DROP, 1, 1, 1, true);
+								GameTooltip:Show();
+							</OnEnter>
+							<OnLeave>
+								GameTooltip:Hide();
+							</OnLeave>
+							<OnReceiveDrag>
+								TradesBar_AddSpellOrItem()
+							</OnReceiveDrag>
+						</Scripts>
+					</Button>
+					<Slider name="$parentSliderScale" orientation="HORIZONTAL" inherits="OptionsSliderTemplate">
+						<Size x="279" y="17" />
+						<Anchors>
+							<Anchor point="TOPLEFT" x="14" y="-76" />
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								_G[(self:GetName().."Text")]:SetText(TradesBar_ScaleText);
+								_G[(self:GetName().."High")]:SetText("4");
+								_G[(self:GetName().."Low")]:SetText("0.5");
+								self:SetMinMaxValues(0.5,4);
+								self:SetValueStep(0.1);
+							</OnLoad>
+							<OnValueChanged>
+								TradesBarConfigScale_OnClick(self);
+							</OnValueChanged>
+						</Scripts>
+					</Slider>
+					<Frame name="$parentLabel3">
+						<Size x="264" y="18" />
+						<Anchors>
+							<Anchor point="TOPLEFT" x="12" y="-8" />
+						</Anchors>
+						<Layers>
+							<Layer level="ARTWORK">
+								<FontString name="$parentLabel" inherits="GameFontNormal" text="TradesBar_Main_Bar_Setup">
+									<Anchors>
+										<Anchor point="TOPLEFT" />
+										<Anchor point="BOTTOMRIGHT" />
+									</Anchors>
+								</FontString>
+							</Layer>
+						</Layers>
+					</Frame>
+					<CheckButton name="$parentCheckButton1">
+						<Size x="26" y="26" />
+						<Anchors>
+							<Anchor point="TOPLEFT" x="12" y="-26" />
+						</Anchors>
+						<Layers>
+							<Layer level="ARTWORK">
+								<FontString name="$parentText" inherits="GameFontNormalSmall" text="TradesBar_Hide_Bar">
+									<Anchors>
+										<Anchor point="LEFT" relativePoint="RIGHT" x="0" y="0" />
+									</Anchors>
+								</FontString>
+							</Layer>
+						</Layers>
+						<Scripts>
+							<OnClick>
+								TradesBarConfigCheckBoxHide_OnClick();
+							</OnClick>
+						</Scripts>
+						<NormalTexture file="Interface\Buttons\UI-CheckBox-Up" />
+						<PushedTexture file="Interface\Buttons\UI-CheckBox-Down" />
+						<HighlightTexture file="Interface\Buttons\UI-CheckBox-Highlight" alphaMode="ADD" />
+						<CheckedTexture file="Interface\Buttons\UI-CheckBox-Check" />
+						<DisabledCheckedTexture file="Interface\Buttons\UI-CheckBox-Check-Disabled" />
+					</CheckButton>
+					<CheckButton name="$parentCheckButton2">
+						<Size x="26" y="26" />
+						<Anchors>
+							<Anchor point="TOPLEFT" x="125" y="-26" />
+						</Anchors>
+						<Layers>
+							<Layer level="ARTWORK">
+								<FontString name="$parentText" inherits="GameFontNormalSmall" text="TradesBar_Direction">
+									<Anchors>
+										<Anchor point="LEFT" relativePoint="RIGHT" x="0" y="0" />
+									</Anchors>
+								</FontString>
+							</Layer>
+						</Layers>
+						<Scripts>
+							<OnClick>
+								TradesBarConfigCheckBox_OnClick()
+							</OnClick>
+						</Scripts>
+						<NormalTexture file="Interface\Buttons\UI-CheckBox-Up" />
+						<PushedTexture file="Interface\Buttons\UI-CheckBox-Down" />
+						<HighlightTexture file="Interface\Buttons\UI-CheckBox-Highlight" alphaMode="ADD" />
+						<CheckedTexture file="Interface\Buttons\UI-CheckBox-Check" />
+						<DisabledCheckedTexture file="Interface\Buttons\UI-CheckBox-Check-Disabled" />
+					</CheckButton>
+					<CheckButton name="$parentCheckButton3">
+						<Size x="26" y="26" />
+						<Anchors>
+							<Anchor point="TOPLEFT" x="235" y="-26" />
+						</Anchors>
+						<Layers>
+							<Layer level="ARTWORK">
+								<FontString name="$parentText" inherits="GameFontNormalSmall" text="TradesBar_Switch_Order">
+									<Anchors>
+										<Anchor point="LEFT" relativePoint="RIGHT" x="0" y="0" />
+									</Anchors>
+								</FontString>
+							</Layer>
+						</Layers>
+						<Scripts>
+							<OnClick>
+								TradesBarConfigCheckBoxOrder_OnClick();
+							</OnClick>
+						</Scripts>
+						<NormalTexture file="Interface\Buttons\UI-CheckBox-Up" />
+						<PushedTexture file="Interface\Buttons\UI-CheckBox-Down" />
+						<HighlightTexture file="Interface\Buttons\UI-CheckBox-Highlight" alphaMode="ADD" />
+						<CheckedTexture file="Interface\Buttons\UI-CheckBox-Check" />
+						<DisabledCheckedTexture file="Interface\Buttons\UI-CheckBox-Check-Disabled" />
+					</CheckButton>
+					<CheckButton name="$parentCheckButton4">
+						<Size x="26" y="26" />
+						<Anchors>
+							<Anchor point="TOPLEFT" x="12" y="-48" />
+						</Anchors>
+						<Layers>
+							<Layer level="ARTWORK">
+								<FontString name="$parentText" inherits="GameFontNormalSmall" text="TradesBar_Lock_Bar">
+									<Anchors>
+										<Anchor point="LEFT" relativePoint="RIGHT" x="0" y="0" />
+									</Anchors>
+								</FontString>
+							</Layer>
+						</Layers>
+						<Scripts>
+							<OnClick>
+								TradesBarConfigCheckBoxLock_OnClick();
+							</OnClick>
+						</Scripts>
+						<NormalTexture file="Interface\Buttons\UI-CheckBox-Up" />
+						<PushedTexture file="Interface\Buttons\UI-CheckBox-Down" />
+						<HighlightTexture file="Interface\Buttons\UI-CheckBox-Highlight" alphaMode="ADD" />
+						<CheckedTexture file="Interface\Buttons\UI-CheckBox-Check" />
+						<DisabledCheckedTexture file="Interface\Buttons\UI-CheckBox-Check-Disabled" />
+					</CheckButton>
+				</Frames>
+			</Frame>
+		</Frames>
+		<Scripts>
+			<OnShow>
+				TradesBarConfig_OnShow(self);
+				if SOUNDKIT and SOUNDKIT.IG_CHARACTER_INFO_OPEN then
+					PlaySound(SOUNDKIT.IG_CHARACTER_INFO_OPEN);
+				end
+			</OnShow>
+			<OnHide>
+				if ( self.isMoving ) then
+					self:StopMovingOrSizing();
+					self.isMoving = false;
+				end
+				TradesBarConfig_OnHide(self);
+				if SOUNDKIT and SOUNDKIT.IG_CHARACTER_INFO_CLOSE then
+					PlaySound(SOUNDKIT.IG_CHARACTER_INFO_CLOSE);
+				end
+			</OnHide>
+			<OnMouseDown>
+				if (button == "LeftButton") then
+					self:StartMoving();
+					self.isMoving = true;
+				end
+			</OnMouseDown>
+			<OnMouseUp>
+				if ( self.isMoving ) then
+					self:StopMovingOrSizing();
+					self.isMoving = false;
+				end
+			</OnMouseUp>
+			<OnLoad>
+				self:SetBackdrop({
+					bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
+					edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
+					tile = true, tileSize = 32, edgeSize = 32,
+					insets = { left = 11, right = 12, top = 12, bottom = 11 }
+				})
+				TradesBarConfig_OnLoad(self)
+				tinsert(UISpecialFrames, self:GetName());
+			</OnLoad>
+		</Scripts>
+	</Frame>
+</Ui>

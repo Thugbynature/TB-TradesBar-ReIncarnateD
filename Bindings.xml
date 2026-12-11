@@ -1,0 +1,58 @@
+<Bindings>
+	<Binding name="TRADES_CONFIG" header="TRADES" category="TradesBar">
+		if TradesBar_ToggleConfig then TradesBar_ToggleConfig() end
+	</Binding>
+
+	<Binding name="TRADES_TOGGLE" category="TradesBar">
+		if TradesBar_Toggle then TradesBar_Toggle() end
+	</Binding>
+
+
+	<Binding name="TRADES_ALCHEMY" category="TradesBar">
+		if TRADES_ALCHEMY then CastSpellByName(TRADES_ALCHEMY) end
+	</Binding>
+
+	<Binding name="TRADES_BLACKSMITHING" category="TradesBar">
+		if TRADES_BLACKSMITHING then CastSpellByName(TRADES_BLACKSMITHING) end
+	</Binding>
+
+	<Binding name="TRADES_COOKING" category="TradesBar">
+		if TRADES_COOKING then CastSpellByName(TRADES_COOKING) end
+	</Binding>
+
+	<Binding name="TRADES_ENCHANTING" category="TradesBar">
+		if TRADES_ENCHANTING then CastSpellByName(TRADES_ENCHANTING) end
+	</Binding>
+
+	<Binding name="TRADES_ENGINEERING" category="TradesBar">
+		if TRADES_ENGINEERING then CastSpellByName(TRADES_ENGINEERING) end
+	</Binding>
+
+	<Binding name="TRADES_FIRST_AID" category="TradesBar">
+		if TRADES_FIRST_AID then CastSpellByName(TRADES_FIRST_AID) end
+	</Binding>
+
+	<Binding name="TRADES_LEATHERWORKING" category="TradesBar">
+		if TRADES_LEATHERWORKING then CastSpellByName(TRADES_LEATHERWORKING) end
+	</Binding>
+
+	<Binding name="TRADES_SMELTING" category="TradesBar">
+		if TRADES_SMELTING then CastSpellByName(TRADES_SMELTING) end
+	</Binding>
+
+	<Binding name="TRADES_TAILORING" category="TradesBar">
+		if TRADES_TAILORING then CastSpellByName(TRADES_TAILORING) end
+	</Binding>
+
+	<Binding name="TRADES_JEWELCRAFTING" category="TradesBar">
+		if TRADES_JEWELCRAFTING then CastSpellByName(TRADES_JEWELCRAFTING) end
+	</Binding>
+
+	<Binding name="TRADES_INSCRIPTION" category="TradesBar">
+		if TRADES_INSCRIPTION then CastSpellByName(TRADES_INSCRIPTION) end
+	</Binding>
+
+	<Binding name="TRADES_ARCHAEOLOGY" category="TradesBar">
+		if TRADES_ARCHAEOLOGY then CastSpellByName(TRADES_ARCHAEOLOGY) end
+	</Binding>
+</Bindings>
